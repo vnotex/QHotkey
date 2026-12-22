@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+
 project(qhotkey
     VERSION 1.5.0
     DESCRIPTION "Global hotkey library for Qt software"
@@ -38,6 +40,8 @@ include(CPack)
 add_library(qhotkey QHotkey/qhotkey.cpp)
 add_library(QHotkey::QHotkey ALIAS qhotkey)
 target_link_libraries(qhotkey PUBLIC Qt${QT_DEFAULT_MAJOR_VERSION}::Core Qt${QT_DEFAULT_MAJOR_VERSION}::Gui)
+
+target_compile_definitions(qhotkey PRIVATE QT_NO_SIGNALS_SLOTS_KEYWORDS)
 
 if(BUILD_SHARED_LIBS)
     target_compile_definitions(qhotkey PRIVATE QHOTKEY_LIBRARY)
